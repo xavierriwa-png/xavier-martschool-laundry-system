@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7f2" />
+    <title>WashWise | School Laundry</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=display" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark">W</div>
+          <span>WashWise</span>
+        </div>
+
+        <nav class="nav-list" aria-label="Main navigation">
+          <button class="nav-item active" data-view="dashboard">
+            <span class="nav-icon">⌂</span><span>Overview</span>
+          </button>
+          <button class="nav-item" data-view="machines">
+            <span class="nav-icon">◫</span><span>Machines</span>
+          </button>
+          <button class="nav-item" data-view="bookings">
+            <span class="nav-icon">◷</span><span>My bookings</span>
+          </button>
+          <button class="nav-item" data-view="admin">
+            <span class="nav-icon">⚙</span><span>Admin</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-card">
+          <div class="sidebar-card-icon">✦</div>
+          <strong>Need help?</strong>
+          <p>Report a machine issue or ask the laundry team.</p>
+          <button class="text-button" id="supportButton">Get support →</button>
+        </div>
+
+        <div class="profile">
+          <div class="avatar">AK</div>
+          <div>
+            <strong>Alex Kim</strong>
+            <span>Student · Block B</span>
+          </div>
+          <button class="icon-button" aria-label="Profile options">•••</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="menuButton" aria-label="Open menu">☰</button>
+          <div class="welcome">
+            <p id="eyebrow">Friday, December 11</p>
+            <h1 id="pageTitle">Good afternoon, Alex</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button notification-button" id="notificationButton" aria-label="Notifications">
+              <span>♢</span><i></i>
+            </button>
+            <button class="primary-button" id="newBookingButton">+ Reserve a machine</button>
+          </div>
+        </header>
+
+        <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+
+        <section class="view active" id="dashboardView">
+          <div class="hero-grid">
+            <article class="hero-card">
+              <div class="hero-copy">
+                <span class="label">Your next laundry</span>
+                <h2 id="heroTitle">You’re all set!</h2>
+                <p id="heroDescription">Reserve a washer when you’re ready to start your laundry.</p>
+                <button class="light-button" id="heroBookingButton">Find an available machine</button>
+              </div>
+              <div class="hero-art" aria-hidden="true">
+                <div class="hero-circle"></div>
+                <div class="washing-machine">
+                  <div class="machine-top"></div>
+                  <div class="machine-door"><span></span></div>
+                  <div class="machine-feet"></div>
+                </div>
+                <div class="bubble b1"></div>
+                <div class="bubble b2"></div>
+                <div class="bubble b3"></div>
+              </div>
+            </article>
+
+            <article class="availability-card">
+              <div class="card-heading">
+                <div>
+                  <span class="label">Live availability</span>
+                  <h2>Machines now</h2>
+                </div>
+                <span class="live-pill"><i></i> Live</span>
+              </div>
+              <div class="availability-count">
+                <div><strong id="availableCount">5</strong><span>available</span></div>
+                <div class="availability-bars" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+              </div>
+              <div class="availability-legend">
+                <span><i class="dot available"></i>Available</span>
+                <span><i class="dot in-use"></i>In use</span>
+                <span><i class="dot reserved"></i>Reserved</span>
+              </div>
+              <button class="secondary-button full" id="viewMachinesButton">View all machines →</button>
+            </article>
+          </div>
+
+          <section class="section-block">
+            <div class="section-heading">
+              <div>
+                <span class="label">Laundry room</span>
+                <h2>Available machines</h2>
+              </div>
+              <div class="segmented-control" id="machineFilter">
+                <button class="active" data-filter="all">All</button>
+                <button data-filter="washer">Washers</button>
+                <button data-filter="dryer">Dryers</button>
+              </div>
+            </div>
+            <div class="machine-grid" id="machineGrid"></div>
+          </section>
+
+          <section class="section-block compact">
+            <div class="section-heading">
+              <div>
+                <span class="label">Activity</span>
+                <h2>Recent updates</h2>
+              </div>
+            </div>
+            <div class="activity-list" id="activityList"></div>
+          </section>
+        </section>
+
+        <section class="view" id="machinesView">
+          <div class="page-intro">
+            <div>
+              <span class="label">Laundry room</span>
+              <h2>Machine availability</h2>
+              <p>Choose an available machine and reserve your preferred time.</p>
+            </div>
+            <div class="segmented-control" id="machinesPageFilter">
+              <button class="active" data-filter="all">All</button>
+              <button data-filter="washer">Washers</button>
+              <button data-filter="dryer">Dryers</button>
+            </div>
+          </div>
+          <div class="machine-grid large" id="machinesPageGrid"></div>
+        </section>
+
+        <section class="view" id="bookingsView">
+          <div class="page-intro">
+            <div>
+              <span class="label">Schedule</span>
+              <h2>My bookings</h2>
+              <p>Keep track of your reservations and laundry progress.</p>
+            </div>
+          </div>
+          <div class="booking-layout">
+            <div class="booking-list" id="bookingList"></div>
+            <aside class="tip-card">
+              <span class="tip-icon">✦</span>
+              <h3>Laundry tip</h3>
+              <p>Start your machine within 10 minutes of your reservation to keep the schedule fair for everyone.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="adminView">
+          <div class="page-intro">
+            <div>
+              <span class="label">Staff tools</span>
+              <h2>Admin dashboard</h2>
+              <p>Monitor room performance and manage machine status.</p>
+            </div>
+            <button class="primary-button" id="addMachineButton">+ Add machine</button>
+          </div>
+          <div class="stats-grid">
+            <article><span>Today's bookings</span><strong id="adminBookings">12</strong><small>↑ 8% from yesterday</small></article>
+            <article><span>Utilization</span><strong id="adminUtilization">68%</strong><small>Across 8 machines</small></article>
+            <article><span>Issues reported</span><strong id="adminIssues">1</strong><small>Requires attention</small></article>
+          </div>
+          <div class="admin-panel">
+            <div class="section-heading">
+              <div><span class="label">Operations</span><h2>Machine status</h2></div>
+            </div>
+            <div class="admin-table" id="adminTable"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+        <button class="modal-close" data-close-modal aria-label="Close">×</button>
+        <span class="label">New reservation</span>
+        <h2 id="bookingModalTitle">Reserve a machine</h2>
+        <p>Choose your machine and a convenient time slot.</p>
+        <form id="bookingForm">
+          <label>
+            Machine
+            <select id="machineSelect" required></select>
+          </label>
+          <div class="form-row">
+            <label>
+              Date
+              <input type="date" id="bookingDate" required />
+            </label>
+            <label>
+              Time
+              <select id="bookingTime" required>
+                <option value="08:00">8:00 AM</option>
+                <option value="10:00">10:00 AM</option>
+                <option value="12:00">12:00 PM</option>
+                <option value="14:00">2:00 PM</option>
+                <option value="16:00">4:00 PM</option>
+                <option value="18:00">6:00 PM</option>
+                <option value="20:00">8:00 PM</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            Laundry type
+            <div class="choice-grid">
+              <label class="choice"><input type="radio" name="cycle" value="Regular" checked /><span>Regular</span><small>45 min</small></label>
+              <label class="choice"><input type="radio" name="cycle" value="Quick" /><span>Quick</span><small>30 min</small></label>
+              <label class="choice"><input type="radio" name="cycle" value="Delicate" /><span>Delicate</span><small>60 min</small></label>
+            </div>
+          </label>
+          <button type="submit" class="primary-button full">Confirm reservation</button>
+        </form>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
