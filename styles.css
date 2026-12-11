@@ -306,6 +306,15 @@ button { cursor: pointer; }
 .modal h2 { margin: 0; font: 800 24px "Manrope", sans-serif; }
 .modal > p { margin: 7px 0 24px; color: var(--muted); font-size: 13px; }
 .modal-close { position: absolute; top: 15px; right: 15px; width: 34px; height: 34px; color: var(--muted); background: #f2f4f1; border: 0; border-radius: 50%; font-size: 20px; }
+.auth-modal { width: min(430px, 100%); }
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 20px; padding: 4px; background: #edf1ec; border-radius: 10px; }
+.auth-tabs button { padding: 9px; color: var(--muted); background: transparent; border: 0; border-radius: 8px; font-size: 12px; font-weight: 700; }
+.auth-tabs button.active { color: var(--green-dark); background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,.06); }
+.signup-only { display: none !important; }
+.auth-modal.signup .signup-only { display: grid !important; }
+.auth-note { min-height: 18px; margin: 12px 0 0 !important; color: var(--green) !important; font-size: 11px !important; text-align: center; }
+.auth-note.error { color: #9a4e40 !important; }
+.auth-button-user { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .modal label { display: grid; gap: 7px; margin-bottom: 17px; color: #4e5952; font-size: 11px; font-weight: 700; }
 .modal input, .modal select { width: 100%; padding: 11px 12px; color: var(--ink); background: #fff; border: 1px solid #ccd5cd; border-radius: 8px; outline: none; }
 .modal input:focus, .modal select:focus { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }

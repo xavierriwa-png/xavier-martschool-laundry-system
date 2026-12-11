@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=display" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=2" />
+    <link rel="stylesheet" href="styles.css?v=3" />
   </head>
   <body>
     <div class="app-shell">
@@ -43,8 +43,8 @@
         <div class="profile">
           <div class="avatar">AK</div>
           <div>
-            <strong>Alex Kim</strong>
-            <span>Student · Block B</span>
+            <strong id="profileName">Guest</strong>
+            <span id="profileMeta">Sign in to continue</span>
           </div>
           <button class="icon-button" aria-label="Profile options">•••</button>
         </div>
@@ -61,6 +61,7 @@
             <button class="icon-button notification-button" id="notificationButton" aria-label="Notifications">
               <span>♢</span><i></i>
             </button>
+            <button class="secondary-button" id="authButton">Sign in</button>
             <button class="primary-button" id="newBookingButton">+ Reserve a machine</button>
           </div>
         </header>
@@ -196,6 +197,39 @@
       </main>
     </div>
 
+    <div class="modal-backdrop" id="authModal" aria-hidden="true">
+      <section class="modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+        <button class="modal-close" data-close-auth aria-label="Close">×</button>
+        <span class="label">WashWise account</span>
+        <h2 id="authModalTitle">Sign in</h2>
+        <p id="authDescription">Use your school account to reserve and monitor laundry machines.</p>
+        <div class="auth-tabs" role="tablist">
+          <button class="active" data-auth-tab="login">Sign in</button>
+          <button data-auth-tab="signup">Create account</button>
+        </div>
+        <form id="authForm">
+          <label class="signup-only">
+            Full name
+            <input type="text" id="fullName" autocomplete="name" minlength="2" maxlength="80" />
+          </label>
+          <label class="signup-only">
+            Residence / block
+            <input type="text" id="block" autocomplete="off" maxlength="40" />
+          </label>
+          <label>
+            School email
+            <input type="email" id="authEmail" autocomplete="email" required />
+          </label>
+          <label>
+            Password
+            <input type="password" id="authPassword" autocomplete="current-password" minlength="8" required />
+          </label>
+          <button type="submit" class="primary-button full" id="authSubmit">Sign in</button>
+        </form>
+        <p class="auth-note" id="authNote"></p>
+      </section>
+    </div>
+
     <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
       <section class="modal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
         <button class="modal-close" data-close-modal aria-label="Close">×</button>
@@ -238,6 +272,8 @@
       </section>
     </div>
 
-    <script src="app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="secure-app.js"></script>
   </body>
 </html>
