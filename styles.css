@@ -301,7 +301,7 @@ button { cursor: pointer; }
 
 .modal-backdrop { position: fixed; inset: 0; display: none; place-items: center; padding: 20px; background: rgba(18, 29, 23, .55); backdrop-filter: blur(5px); z-index: 50; }
 .modal-backdrop.open { display: grid; }
-.modal { position: relative; width: min(520px, 100%); padding: 30px; background: #fff; border-radius: 18px; box-shadow: 0 30px 80px rgba(0,0,0,.2); animation: modalIn .2s ease; }
+.modal { position: relative; width: min(520px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; padding: 30px; background: #fff; border-radius: 18px; box-shadow: 0 30px 80px rgba(0,0,0,.2); animation: modalIn .2s ease; }
 @keyframes modalIn { from { opacity: 0; transform: scale(.97); } }
 .modal h2 { margin: 0; font: 800 24px "Manrope", sans-serif; }
 .modal > p { margin: 7px 0 24px; color: var(--muted); font-size: 13px; }
