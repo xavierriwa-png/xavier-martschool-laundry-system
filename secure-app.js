@@ -4,7 +4,7 @@ const hasSupabaseConfig =
   config.supabasePublishableKey &&
   !config.supabasePublishableKey.includes("REPLACE_WITH");
 
-const supabase = hasSupabaseConfig
+const supabaseClient = hasSupabaseConfig
   ? window.supabase.createClient(config.supabaseUrl, config.supabasePublishableKey, {
       auth: {
         persistSession: true,
@@ -187,22 +187,22 @@ function updateAuthUi() {
 }
 
 async function loadData() {
-  if (!supabase || !user) {
+  if (!supabaseClient || !user) {
     machines = [];
     bookings = [];
     renderAll();
     return;
   }
 
-  const profileResponse = await supabase.from("profiles").select("*").eq("id", user.id).single();
+  const profileResponse = await supabaseClient.from("profiles").select("*").eq("id", user.id).single();
   if (profileResponse.error) throw profileResponse.error;
   profile = profileResponse.data;
 
-  const machinesResponse = await supabase.from("machines").select("*").order("id");
+  const machinesResponse = await supabaseClient.from("machines").select("*").order("id");
   if (machinesResponse.error) throw machinesResponse.error;
   machines = machinesResponse.data;
 
-  const bookingsQuery = supabase
+  const bookingsQuery = supabaseClient
     .from("bookings")
     .select("*, machines(name)")
     .in("status", ["reserved", "completed"])
@@ -283,7 +283,7 @@ function switchView(viewName) {
 
 async function handleAuthSubmit(event) {
   event.preventDefault();
-  if (!supabase) {
+  if (!supabaseClient) {
     setAuthNote("Supabase is not configured yet.", true);
     return;
   }
@@ -299,7 +299,7 @@ async function handleAuthSubmit(event) {
       const block = document.querySelector("#block").value.trim();
       if (fullName.length < 2) throw new Error("Enter your full name.");
 
-      const { error } = await supabase.auth.signUp({
+      const { error } = await supabaseClient.auth.signUp({
         email,
         password,
         options: {
@@ -310,7 +310,7 @@ async function handleAuthSubmit(event) {
       if (error) throw error;
       setAuthNote("Account created. Check your email to confirm it.");
     } else {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
       if (error) throw error;
       closeAuthModal();
       showToast("Signed in successfully.");
@@ -330,7 +330,7 @@ async function handleBookingSubmit(event) {
   const cycle = new FormData(elements.bookingForm).get("cycle");
 
   try {
-    const { error } = await supabase.rpc("reserve_machine", {
+    const { error } = await supabaseClient.rpc("reserve_machine", {
       p_machine_id: machineId,
       p_cycle: cycle,
       p_starts_at: new Date(`${date}T${time}:00`).toISOString()
@@ -346,7 +346,7 @@ async function handleBookingSubmit(event) {
 
 async function handleCancelBooking(bookingId) {
   try {
-    const { error } = await supabase.rpc("cancel_booking", { p_booking_id: bookingId });
+    const { error } = await supabaseClient.rpc("cancel_booking", { p_booking_id: bookingId });
     if (error) throw error;
     await loadData();
     showToast("Reservation cancelled.");
@@ -357,7 +357,7 @@ async function handleCancelBooking(bookingId) {
 
 async function handleAdminStatus(machineId, status) {
   try {
-    const { error } = await supabase.from("machines").update({ status }).eq("id", machineId);
+    const { error } = await supabaseClient.from("machines").update({ status }).eq("id", machineId);
     if (error) throw error;
     await loadData();
     showToast(`${machineId} status updated.`);
@@ -382,7 +382,7 @@ document.querySelector("#authButton").addEventListener("click", async () => {
     openAuthModal("login");
     return;
   }
-  await supabase.auth.signOut();
+  await supabaseClient.auth.signOut();
   showToast("Signed out.");
 });
 document.querySelector("#supportButton").addEventListener("click", () =>
@@ -426,12 +426,12 @@ document.querySelector("#activityList").innerHTML = `
   <div class="activity-item"><span class="activity-icon">◉</span><div><strong>Live machine activity</strong><span>Availability updates appear here</span></div><span class="activity-time">Now</span></div>
 `;
 
-if (!supabase) {
+if (!supabaseClient) {
   showToast("Supabase configuration is incomplete.", true);
   updateAuthUi();
   renderAll();
 } else {
-  supabase.auth.getSession().then(async ({ data }) => {
+  supabaseClient.auth.getSession().then(async ({ data }) => {
     user = data.session?.user || null;
     if (user) {
       try {
@@ -445,7 +445,7 @@ if (!supabase) {
     }
   });
 
-  supabase.auth.onAuthStateChange(async (_event, session) => {
+  supabaseClient.auth.onAuthStateChange(async (_event, session) => {
     user = session?.user || null;
     profile = null;
     if (user) {
