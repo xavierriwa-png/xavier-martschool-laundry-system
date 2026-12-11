@@ -104,6 +104,11 @@ alter table public.profiles enable row level security;
 alter table public.machines enable row level security;
 alter table public.bookings enable row level security;
 
+grant usage on schema public to authenticated;
+grant select, update on public.profiles to authenticated;
+grant select, update on public.machines to authenticated;
+grant select, update, delete on public.bookings to authenticated;
+
 create policy "Users can read their profile or admins can read all"
 on public.profiles for select
 to authenticated
