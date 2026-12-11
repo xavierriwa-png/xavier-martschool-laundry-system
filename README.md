@@ -16,9 +16,9 @@ WashWise helps students reserve washers and dryers, track machine availability, 
 - Browser-based persistence for prototype data
 - Clear notifications and activity updates
 
-## Demo
+## Live Demo
 
-Open `index.html` in a browser to run the prototype locally.
+[Open the WashWise application](https://xavierriwa-png.github.io/xavier-martschool-laundry-system/)
 
 ## Project Structure
 
@@ -30,7 +30,7 @@ app.js      # Reservations, state, filtering, and admin controls
 
 ## How to Use
 
-1. Open `index.html` in a modern browser.
+1. Open the live demo or `index.html` in a modern browser.
 2. Select **Reserve a machine**.
 3. Choose an available washer or dryer, date, time, and cycle.
 4. View the reservation under **My bookings**.
